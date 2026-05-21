@@ -1,0 +1,225 @@
+/* ==========================================
+   SPECIALTIES PAGE - SIMPLIFIED SYSTEM
+   ========================================== */
+
+.specialties-hero {
+  padding: 140px 40px 60px;
+  text-align: center;
+}
+
+.specialties-grid {
+  display: grid;
+  /* Automatically wraps columns responsively without media queries */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 100px;
+  padding: 0 24px;
+}
+
+.spec-card {
+  background: var(--white, #ffffff);
+  border: 1.5px solid var(--gray-200, #eaecf0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 32px 28px;
+  
+  /* Flex direction ensures card body elements stretch evenly */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  
+  box-shadow: var(--shadow-sm, 0 1px 3px rgba(0,0,0,0.05));
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle primary green top border accent for visual depth */
+.spec-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--green-primary, #22c55e);
+  opacity: 0.7;
+  transition: opacity 0.25s ease;
+}
+
+/* Hover States */
+.spec-card:hover {
+  border-color: var(--green-primary, #22c55e);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(0,0,0,0.08));
+}
+
+.spec-card:hover::before {
+  opacity: 1;
+}
+
+/* Text & Body Layout Styling */
+.spec-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.spec-body h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--black, #101828);
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.spec-desc {
+  font-size: 0.92rem;
+  color: var(--gray-600, #475467);
+  line-height: 1.65;
+}
+
+/* Simplified Single CTA Button Container */
+.spec-actions {
+  display: block;
+  margin-top: auto;
+}
+
+.spec-actions .btn-primary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  border-radius: var(--radius-md, 8px);
+  box-shadow: none;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.spec-actions .btn-primary:active {
+  transform: scale(0.98);
+}
+
+.specialties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto 100px;
+  padding: 0 24px;
+}
+
+.spec-card {
+  background: var(--white, #ffffff);
+  border: 1.5px solid #cbd5e1; /* Replicates the clean crisp border from your screen */
+  border-radius: 20px;       /* Smooth rounded corners matching your screenshot */
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Elegant hover accent matching your dashboard card treatments */
+.spec-card:hover {
+  border-color: #22c55e; /* Changes to your vibrant brand green on hover */
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.08);
+}
+
+.spec-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header layout rules */
+.spec-header-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.spec-title-group h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0f172a; /* Deep charcoal heading */
+  margin: 0 0 8px 0;
+  letter-spacing: -0.02em;
+}
+
+/* Clean specialty Pill badging */
+.spec-acronym {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #166534;      /* Forest dark green text */
+  background: #dcfce7; /* Light sage green backdrop pill */
+  padding: 4px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  text-transform: uppercase;
+}
+
+/* Clean, easy-to-read paragraph spacing */
+.spec-desc {
+  font-size: 0.95rem;
+  color: #475467; /* Standard gray readable body body text */
+  line-height: 1.65;
+  margin: 0 0 24px 0;
+}
+
+/* Bottom CTA Layout Execution Button */
+.spec-actions {
+  margin-top: auto;
+}
+
+.spec-actions .btn-primary {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background: #22c55e; /* Your beautiful default accent brand green color button */
+  color: #ffffff;
+  padding: 14px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.spec-actions .btn-primary:hover {
+  background: #16a34a; /* Darkens naturally on hover */
+}
+
+
+/* Meta row properties to pull information side-by-side */
+.spec-meta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.spec-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #475467; /* Matches standard layout readability styling */
+  font-weight: 500;
+}
+
+/* Precise sizing for green outline SVG tags matching your layout template */
+.spec-meta-item svg {
+  width: 16px;
+  height: 16px;
+  color: #22c55e; /* Brand green tone icon color mapping */
+  stroke-width: 2px;
+}

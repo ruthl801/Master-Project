@@ -1,0 +1,150 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Specialties — MasterReg</title>
+  <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'app/css/specialties.css' %}">
+</head>             
+<body>
+   <!-- NAVBAR -->
+    {% include 'app/components/navbar.html' %}
+  <!-- HERO -->
+  <section class="specialties-hero">
+    <div class="container" style="max-width: 700px;">
+      <span class="section-label" data-i18n="spec_hero_label">ACADEMIC PATHWAYS</span>
+      <h1 class="section-title" data-i18n="spec_hero_title">Master's Specializations</h1>
+      <p class="section-sub" data-i18n="spec_hero_desc">Explore the curriculum, prerequisites, admission capacity, and career outcomes for each of our four premium LMD Master's cycles in Computer Science.</p>
+    </div>
+  </section>
+
+  <!-- SPECIALTIES GRID -->
+  <section class="specialties-grid">
+  
+  <div class="spec-card">
+    <div class="spec-body">
+      <div class="spec-header-block">
+        <div class="spec-title-group">
+          <h3>Cybersecurity</h3>
+          <span class="spec-acronym">SSI</span>
+        </div>
+      </div>
+      
+      <div class="spec-meta-row">
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-i18n="spec_duration_2y">2 Years (4 Semesters)</span>
+        </div>
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="spec_ssi_capacity">Capacity: ~25 seats</span>
+        </div>
+      </div>
+
+      <p class="spec-desc">
+        Focuses on securing information systems, advanced cryptographic protocols, vulnerability assessment, and forensic analysis. Students learn to build secure computing environments and respond to incidents.
+      </p>
+    </div>
+    <div class="spec-actions">
+      <a href="{% url 'application' %}" class="btn-primary">Apply Now</a>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-body">
+      <div class="spec-header-block">
+        <div class="spec-title-group">
+          <h3>Artificial Intelligence</h3>
+          <span class="spec-acronym">MIV</span>
+        </div>
+      </div>
+      
+      <div class="spec-meta-row">
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-i18n="spec_duration_2y">2 Years (4 Semesters)</span>
+        </div>
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="spec_miv_capacity">Capacity: ~30 seats</span>
+        </div>
+      </div>
+
+      <p class="spec-desc">
+        Specialization in Machines Intelligentes et Vision (MIV). Focuses on computer vision, deep learning neural networks, robotics, automated decision systems, and digital processing of signals.
+      </p>
+    </div>
+    <div class="spec-actions">
+      <a href="{% url 'application' %}" class="btn-primary">Apply Now</a>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-body">
+      <div class="spec-header-block">
+        <div class="spec-title-group">
+          <h3>Software Engineering</h3>
+          <span class="spec-acronym">GL</span>
+        </div>
+      </div>
+      
+      <div class="spec-meta-row">
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-i18n="spec_duration_2y">2 Years (4 Semesters)</span>
+        </div>
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="spec_gl_capacity">Capacity: ~35 seats</span>
+        </div>
+      </div>
+
+      <p class="spec-desc">
+        Focuses on building complex, scalable software systems using state-of-the-art agile management, design patterns, microservices architecture, and cloud deployment pipelines.
+      </p>
+    </div>
+    <div class="spec-actions">
+      <a href="{% url 'application' %}" class="btn-primary">Apply Now</a>
+    </div>
+  </div>
+
+  <div class="spec-card">
+    <div class="spec-body">
+      <div class="spec-header-block">
+        <div class="spec-title-group">
+          <h3>Distributed Networks</h3>
+          <span class="spec-acronym">RSD</span>
+        </div>
+      </div>
+      
+      <div class="spec-meta-row">
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span data-i18n="spec_duration_2y">2 Years (4 Semesters)</span>
+        </div>
+        <div class="spec-meta-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="spec_rsd_capacity">Capacity: ~35 seats</span>
+        </div>
+      </div>
+
+      <p class="spec-desc">
+        Focuses on distributed computing models, cloud architectures, Internet of Things (IoT) routing protocols, database synchronization, virtualizations, and big data pipeline engineering.
+      </p>
+    </div>
+    <div class="spec-actions">
+      <a href="{% url 'application' %}" class="btn-primary">Apply Now</a>
+    </div>
+  </div>
+
+</section>
+  <!-- FOOTER -->
+  {% include 'app/components/footer.html' %}
+
+  <script src="{% static 'app/js/main.js' %}"></script>
+</body>
+
+</html>

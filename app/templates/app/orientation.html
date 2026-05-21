@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orienta AI — MasterReg</title>
+  <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'app/css/orientation.css' %}">
+</head>
+
+<body style="background: white;">
+  {% include 'app/components/navbar.html' %}
+
+  <div class="orienta-hero">
+    <div class="orienta-main-icon">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M38.9458 9.49236C39.085 9.14443 39.1191 8.76328 39.0438 8.39616C38.9685 8.02904 38.7871 7.69209 38.5221 7.42709C38.2571 7.1621 37.9202 6.9807 37.5531 6.90539C37.1859 6.83008 36.8048 6.86417 36.4569 7.00344L16.9494 14.8187C16.4689 15.0115 16.0325 15.2997 15.6666 15.666C15.3007 16.0322 15.0128 16.4689 14.8205 16.9496L7.00332 36.457C6.86405 36.8049 6.82996 37.1861 6.90527 37.5532C6.98057 37.9203 7.16197 38.2572 7.42697 38.5222C7.69197 38.7872 8.02892 38.9686 8.39604 39.044C8.76316 39.1193 9.14431 39.0852 9.49224 38.9459L28.9977 31.1288C29.4784 30.9364 29.9151 30.6485 30.2813 30.2826C30.6476 29.9167 30.9358 29.4803 31.1286 28.9998L38.9458 9.49236ZM18.5806 18.5808C18.558 18.5584 18.5413 18.5309 18.532 18.5005C18.5227 18.4701 18.5211 18.4379 18.5274 18.4067C18.5337 18.3756 18.5476 18.3464 18.5679 18.322C18.5882 18.2976 18.6143 18.2786 18.6438 18.2668L33.7267 12.2225L27.6824 27.3054C27.6708 27.335 27.652 27.3613 27.6277 27.3818C27.6033 27.4024 27.5742 27.4165 27.5431 27.423C27.5119 27.4294 27.4796 27.428 27.4491 27.4188C27.4186 27.4097 27.3909 27.3931 27.3685 27.3705L18.5806 18.5808Z"
+          fill="#82A76C" />
+      </svg>
+    </div>
+    <h1 data-i18n="ai_hero_title">Ask Orienta AI anything</h1>
+    <p data-i18n="ai_hero_desc">I know every specialization available at your university — what it covers, how competitive it is, and what career paths it leads to.</p>
+  </div>
+
+  <div class="orienta-prompts">
+    <div class="prompt-card">
+      <div class="prompt-card-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+          <line x1="12" y1="17" x2="12.01" y2="17" />
+        </svg>
+        <span data-i18n="prompt_cyber">What is Cybersecurity</span>
+      </div>
+      <div class="prompt-card-text" data-i18n="prompt_cyber_desc">Curriculum, labs, career path</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-card-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        <span data-i18n="prompt_ai_vs_ds">AI vs Data science</span>
+      </div>
+      <div class="prompt-card-text" data-i18n="prompt_ai_vs_ds_desc">Key differences between the two</div>
+    </div>
+    <div class="prompt-card">
+      <div class="prompt-card-label">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+        <span data-i18n="prompt_se_careers">Software Eng Career Paths</span>
+      </div>
+      <div class="prompt-card-text" data-i18n="prompt_se_careers_desc">Jobs, Sectors, and opportunities</div>
+    </div>
+  </div>
+
+  <div class="orienta-chat-container">
+    <div class="orienta-chat">
+      <div class="orienta-chat-messages" id="chat-messages">
+        <div class="message ai-message">
+          <div class="message-avatar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <div class="message-content" id="welcome-msg-container">
+            <p>Welcome to <strong>Orienta AI</strong>! I am your interactive advisor for Master's degree specializations at <strong>Kasdi Merbah Ouargla University</strong>.</p>
+            <p>I know everything about our Computer Science and IT tracks, including <em>Cybersecurity</em>, <em>Artificial Intelligence</em>, <em>Software Engineering</em>, and <em>Data Science</em>. Feel free to ask about any track's curriculum, career prospects, or compare them!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="orienta-input-area">
+        <div class="orienta-input-row">
+          <input class="orienta-input" type="text" placeholder="Ask about any Specialization..." maxlength="600" data-i18n-placeholder="chat_input_placeholder" />
+          <button class="chat-send orienta-send-btn">
+            <svg width="41" height="41" viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16.9643 23.7499L35.625 5.08923M35.625 5.08923L5.08926 16.116C4.92684 16.1904 4.7892 16.3099 4.69271 16.4603C4.59622 16.6107 4.54492 16.7856 4.54492 16.9642C4.54492 17.1429 4.59622 17.3178 4.69271 17.4682C4.7892 17.6185 4.92684 17.738 5.08926 17.8124L16.9643 23.7499L22.9018 35.6249C22.9762 35.7874 23.0957 35.925 23.246 36.0215C23.3964 36.118 23.5713 36.1693 23.75 36.1693C23.9286 36.1693 24.1035 36.118 24.2539 36.0215C24.4043 35.925 24.5238 35.7874 24.5982 35.6249L35.625 5.08923Z"
+                stroke="#F7F4ED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+        <div class="orienta-tags">
+          <span class="orienta-tag" data-i18n="tag_cyber">Cybersecurity</span>
+          <span class="orienta-tag" data-i18n="tag_ai">AI</span>
+          <span class="orienta-tag" data-i18n="tag_se">Software Engineering</span>
+          <span class="orienta-tag" data-i18n="tag_ds">Data Science</span>
+          <span class="orienta-tag" data-i18n="tag_compare">Compare Tracks</span>
+        </div>
+        <div class="char-count" style="padding: 4px 20px 0; text-align:right;">0/600</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: none;">
+      {% csrf_token %}
+  </div>
+
+  {% include 'app/components/footer.html' %}
+
+  <script src="{% static 'app/js/main.js' %}"></script>
+</body>
+</html>

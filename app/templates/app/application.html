@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Master Application — MasterReg</title>
+  <link rel="stylesheet" href="{% static 'app/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'app/css/application.css' %}">
+  
+</head>
+
+<body>
+  <!-- NAVBAR -->
+    {% include 'app/components/navbar.html' %}
+
+  <!-- HERO -->
+  <section class="app-hero">
+    <div class="container" style="max-width: 600px;">
+      <span class="section-label" data-i18n="app_hero_label">ADMISSIONS 2026</span>
+      <h1 class="section-title" data-i18n="app_hero_title">Registration Portal</h1>
+      <p class="section-sub" data-i18n="app_hero_desc">Declare your specialities, upload academic documents, and track your registration progress instantly.</p>
+    </div>
+  </section>
+
+  <!-- FORM CONTAINER -->
+  <section class="app-container">
+    
+    <div id="auth-gate-section" style="text-align: center; padding: 48px; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1.5px solid rgba(255,255,255,0.5); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); max-width: 600px; margin: 0 auto;">
+  
+  <div id="gate-initial-options">
+    <div style="width: 64px; height: 64px; background: var(--green-light); color: var(--green-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+    </div>
+    <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--black); margin-bottom: 12px;" data-i18n="gate_title">Master's Admissions Portal</h3>
+    <p style="font-size: 0.95rem; color: var(--gray-600); max-width: 480px; margin: 0 auto 32px; line-height: 1.6;">
+      Welcome to the Master's enrollment platform. Please choose an action below to proceed with your choices evaluation track.
+    </p>
+    
+    <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <button class="btn-primary" id="btn-gate-register">New Registration</button>
+      <button class="btn-secondary" id="btn-gate-login-view" style="border: 1.5px solid var(--green-dark); color: var(--green-dark);">Already Applied / Track Status</button>
+    </div>
+  </div>
+
+    <div id="gate-login-form-block" style="display: none; text-align: left;">
+      <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--black); margin-bottom: 6px;">Sign In to Dashboard</h3>
+      <p style="font-size: 0.88rem; color: var(--gray-600); margin-bottom: 24px;">Enter your credentials to check your real-time ranking and file evaluation status.</p>
+      
+      <div class="form-control" style="margin-bottom: 16px;">
+        <label style="font-weight: 600; margin-bottom: 6px; display: block;">Card ID Number</label>
+        <input type="text" class="form-input" id="loginCardId" placeholder="e.g. 2626XXXXXX" required />
+      </div>
+    
+        <div class="form-control" style="margin-bottom: 20px;">
+          <label style="font-weight: 600; margin-bottom: 6px; display: block;">Portal Password</label>
+          <input type="password" class="form-input" id="loginPassword" placeholder="••••••••" required />
+        </div>
+
+        <span id="login-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-bottom: 16px; display: none;"></span>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; align-items: center; margin-top: 24px;">
+          <button type="button" class="btn-secondary" id="btn-login-back">Back</button>
+          <button type="button" class="btn-primary" id="btn-submit-login">Sign In</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="wizard-container" style="display: none;">
+      <div class="steps-indicator" id="steps-indicator">
+        <div class="indicator-line" id="indicator-line"></div>
+        <div class="indicator-step active" data-step="1">1<span data-i18n="step_label_1">Verification</span></div>
+        <div class="indicator-step" data-step="2">2<span data-i18n="step_label_2">Security</span></div>
+        <div class="indicator-step" data-step="3">3<span data-i18n="step_label_3">Documents</span></div>
+        <div class="indicator-step" data-step="4">4<span data-i18n="step_label_4">Choices</span></div>
+      </div>
+
+      <div class="form-card">
+        <form id="master-app-form" method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          
+          <div class="form-step-content active" data-step="1">
+            <div class="step-header-title">National Card Verification</div>
+            <div class="step-header-desc">Enter your valid student card or identity card number to verify your profile.</div>
+            <div class="form-control">
+              <label for="cardId">Card ID Number</label>
+              <input type="text" class="form-input" id="cardId" name="card_id" placeholder="e.g. 2626XXXXXX" required />
+              <span id="card-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 4px; display: none;"></span>
+            </div>
+          </div>
+
+          <div class="form-step-content" data-step="2">
+            <div class="step-header-title">Notification Configuration</div>
+            <div class="step-header-desc">Configure your notification credentials. A verification token will be dispatched.</div>
+            <div class="form-group-row">
+              <div class="form-control">
+                <label for="emailAddress">Email Address</label>
+                <input type="email" class="form-input" id="emailAddress" name="email" placeholder="student@example.com" />
+              </div>
+              <div class="form-control">
+                <label for="password">Portal Password</label>
+                <input type="password" class="form-input" id="password" name="password" placeholder="••••••••" />
+              </div>
+            </div>
+
+            <div id="otp-wrapper" style="margin-top: 16px; display: none; background: rgba(0,0,0,0.02); padding: 16px; border-radius: var(--radius-md);">
+              <label for="otpCode" style="color: var(--green-dark); font-weight: 700;">Enter 6-Digit Email Code</label>
+              <div style="display: flex; gap: 12px; margin-top: 6px;">
+                <input type="text" class="form-input" id="otpCode" placeholder="000000" maxlength="6" style="max-width: 150px; text-align: center; letter-spacing: 4px;" />
+                <button type="button" class="btn-secondary" id="btn-verify-otp">Verify Code</button>
+              </div>
+              <span id="otp-error-msg" style="color: #ef4444; font-size: 0.85rem; display: none;"></span>
+            </div>
+          </div>
+
+          <div class="form-step-content" data-step="3">
+            <div class="step-header-title">Academic Documents Upload</div>
+            <div class="step-header-desc">Upload your valid baccalaureate and undergraduate degree transcripts.</div>
+            
+            <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:40px; height:40px; margin:0 auto 12px;">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <div class="upload-title">Select or Drag Files Here</div>
+              
+              <input type="file" id="file-input" name="documents" style="display: none;" />
+            </div>
+            <div id="file-list" style="margin-top: 16px; color: var(--green-dark); font-weight: 600;"></div>
+          </div>
+
+          <div class="form-step-content" data-step="4">
+            <div class="step-header-title">Rank Specialties Choices</div>
+            <div class="step-header-desc">Set your target branches using prioritized tracks.</div>
+            <div class="form-control">
+              <label for="choice1">First Choice Specialty (Priority 1)</label>
+              <select class="form-select" id="choice1" name="choice1" required>
+                <option value="" disabled selected>Select priority 1</option>
+                <option value="Artificial Intelligence (MIV)">Artificial Intelligence (MIV)</option>
+                <option value="Cybersecurity (SSI)">Cybersecurity (SSI)</option>
+                <option value="Software Engineering (GL)">Software Engineering (GL)</option>
+                <option value="Distributed Networks & Systems (RSD)">Distributed Networks & Systems (RSD)</option>
+              </select>
+            </div>
+            <div class="form-control" style="margin-top: 20px;">
+              <label for="choice2">Second Choice Specialty (Priority 2)</label>
+              <select class="form-select" id="choice2" name="choice2" required>
+                <option value="" disabled selected>Select priority 2</option>
+                <option value="Artificial Intelligence (MIV)">Artificial Intelligence (MIV)</option>
+                <option value="Cybersecurity (SSI)">Cybersecurity (SSI)</option>
+                <option value="Software Engineering (GL)">Software Engineering (GL)</option>
+                <option value="Distributed Networks & Systems (RSD)">Distributed Networks & Systems (RSD)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions-row" style="margin-top: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+  
+            <button type="button" class="btn-secondary" id="btn-prev" style="display: none;">Back</button>
+            <div style="text-align: center;">
+              <a href="#" id="link-wizard-already-applied" style="font-size: 0.88rem; color: var(--green-dark); font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--green-dark); transition: all 0.2s ease;">
+                Already Applied? Sign In
+              </a>
+            </div>
+  
+            <button type="button" class="btn-primary" id="btn-next">Next Step</button>
+  
+          </div>
+        </form>
+      </div>
+    </div> <div class="dashboard-view" id="dashboard-view" style="display: none;">
+      <div class="dashboard-header">
+        <div>
+          <h3 style="font-size: 1.3rem; font-weight: 800; color: var(--black); margin-bottom: 2px;" data-i18n="dash_title">Admission Tracking</h3>
+          <span style="font-size: 0.85rem; color: var(--gray-600);"><span data-i18n="dash_file_label">Application File:</span> <strong id="dash-app-id">#MR-9381</strong></span>
+        </div>
+        <span class="status-badge active-pulse" id="dash-status" data-i18n="status_review">Under Scientific Review</span>
+      </div>
+
+      <div style="background: var(--off-white); border-radius: var(--radius-md); padding: 20px; border: 1.5px solid var(--gray-100); margin-bottom: 32px;">
+        <h4 style="font-size: 0.85rem; font-weight: 800; color: var(--gray-800); text-transform: uppercase; margin-bottom: 8px;" data-i18n="dash_summary_title">Applicant Summary</h4>
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size: 0.88rem; color: var(--gray-600);">
+          <div><span data-i18n="summary_name">Name:</span> <strong style="color:var(--black);" id="dash-name">-</strong></div>
+          <div><span data-i18n="summary_gpa">Score / GPA:</span> <strong style="color:var(--black);" id="dash-gpa">-</strong></div>
+          <div><span data-i18n="summary_choice1">First Choice:</span> <strong style="color:var(--green-dark);" id="dash-c1">-</strong></div>
+          <div><span data-i18n="summary_choice2">Second Choice:</span> <strong style="color:var(--green-dark);" id="dash-c2">-</strong></div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item completed">
+          <div class="timeline-icon">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-title" data-i18n="timeline_t1">Application Received</div>
+            <div class="timeline-desc" data-i18n="timeline_d1">All required forms and academic transcripts successfully uploaded.</div>
+            <div class="timeline-date" id="dash-time-received" data-i18n="time_now">Just now</div>
+          </div>
+        </div>
+
+        <div class="timeline-item current">
+          <div class="timeline-icon">2</div>
+          <div class="timeline-content">
+            <div class="timeline-title" data-i18n="timeline_t2">Scientific Committee Evaluation</div>
+            <div class="timeline-desc" data-i18n="timeline_d2">The academic commission is grading files and calculating LMD coefficients.</div>
+            <div class="timeline-date" data-i18n="time_processing">Processing...</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">3</div>
+          <div class="timeline-content">
+            <div class="timeline-title" data-i18n="timeline_t3">Specialty Track Placement</div>
+            <div class="timeline-desc" data-i18n="timeline_d3">Based on GPA rank and program capacity, you will be assigned to a specialty.</div>
+            <div class="timeline-date" data-i18n="time_pending_eval">Pending evaluation</div>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-icon">4</div>
+          <div class="timeline-content">
+            <div class="timeline-title" data-i18n="timeline_t4">Final Admission Decision</div>
+            <div class="timeline-desc" data-i18n="timeline_d4">Official administrative placement confirmation.</div>
+            <div class="timeline-date" data-i18n="time_pending_place">Pending placement</div>
+          </div>
+        </div>
+      </div>
+    </div> </section>
+
+  {% include 'app/components/footer.html' %}
+
+  <script src="{% static 'app/js/main.js' %}"></script>
+</body>
+</html>

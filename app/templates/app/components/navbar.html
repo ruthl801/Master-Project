@@ -1,0 +1,75 @@
+{% load static %}
+<header>
+  <div class="nav-container">
+    <nav class="navbar">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">
+          <img src="{% static 'app/images/logo.png' %}" alt="MasterReg Logo">
+        </div>
+        <span>MasterReg</span>
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="{% url 'home' %}" class="{% if request.path == '/' %}active{% endif %}" data-i18n="nav_home">Home</a>
+        </li>
+        
+        <li>
+          <a href="{% url 'specialties' %}" class="{% if 'specialties' in request.path %}active{% endif %}" data-i18n="nav_specialties">Specialties</a>
+        </li>
+        
+        <li>
+          <a href="{% url 'application' %}" class="{% if 'application' in request.path %}active{% endif %}" data-i18n="nav_application">My application</a>
+        </li>
+        
+        <li>
+          <a href="{% url 'orientation' %}" class="{% if 'orientation' in request.path or 'assistant' in request.path %}active{% endif %}" data-i18n="nav_ai">AI Assistant</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <div class="nav-lang-container">
+        <button class="nav-lang" id="lang-switch-btn" title="Toggle Language">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15 15 0 0 1 0 20" />
+            <path d="M12 2a15 15 0 0 0 0 20" />
+          </svg>
+          <span id="active-lang-text">EN</span>
+        </button>
+      </div>
+
+      <div id="nav-auth-wrapper" style="position: relative; display: flex; align-items: center;">
+        
+        <a href="{% url 'application' %}" id="nav-btn-signin" class="btn-primary" style="padding: 8px 18px; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center;">
+          Sign In
+        </a>
+
+        <div id="nav-account-dropdown-wrapper" style="display: none; align-items: center;">
+          <div class="nav-avatar" id="nav-avatar-trigger" title="My Account" style="cursor: pointer; background: var(--green-light); color: var(--green-dark); padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; transition: all 0.2s;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+            </svg>
+          </div>
+
+          <div id="nav-profile-mini-card" style="display: none; position: absolute; top: 48px; right: 0; width: 240px; background: white; border: 1.5px solid var(--gray-100); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 16px; z-index: 1000; font-family: inherit;">
+            <div style="font-weight: 800; color: var(--black); font-size: 0.95rem; margin-bottom: 2px;" id="nav-user-name">Applicant Profile</div>
+            <div style="font-size: 0.75rem; color: var(--gray-600); margin-bottom: 10px;" id="nav-user-file-id">File: #MR-0000</div>
+            <hr style="border: 0; border-top: 1px solid var(--gray-100); margin: 8px 0;" />
+            <div style="font-size: 0.82rem; color: var(--gray-700); margin-bottom: 12px; display: flex; justify-content: space-between;">
+              <span>Academic Score:</span>
+              <strong id="nav-user-gpa" style="color: var(--black);">-</strong>
+            </div>
+            <button id="nav-btn-logout" style="width: 100%; padding: 6px; background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.2s;">
+              Disconnect Application
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</header>
